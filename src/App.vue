@@ -2,14 +2,13 @@
 import { ref } from 'vue'
 import Child from './Child.vue'
 
-const message = ref('')
-const handleMessage = (newMessage) => {
-  message.value = newMessage
-}
+const sharedMsg = ref('')
 </script>
 
 <template>
-  <Child :message="message" @update="handleMessage"></Child>
+  <Child v-model="sharedMsg"></Child>
+
+  <p>bericht: {{ sharedMsg }}</p>
 </template>
 
 <style scoped></style>
